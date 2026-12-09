@@ -63,7 +63,7 @@
   var sufixo = origem ? " (origem: " + origem + ")" : "";
   document.querySelectorAll("a[data-wa]").forEach(function (a) {
     var propria = (a.getAttribute("data-wa") || "").trim();
-    a.href = "https://wa.me/5541998861768?text=" + encodeURIComponent(propria ? propria + sufixo : texto);
+    a.href = "https://wa.me/5544999285977?text=" + encodeURIComponent(propria ? propria + sufixo : texto);
   });
 
   // preço de lançamento: vale até a data ou enquanto houver vaga; depois a página mostra o preço normal.
