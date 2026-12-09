@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerador de cartão de parceiro</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f1217">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/qrcode.js"></script>
+  <style>
+    .pq{max-width:880px;padding:40px 0 60px}
+    .pq h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 6px}
+    .pq .lead{margin-bottom:22px}
+    .pq-form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+    .pq-form input{flex:1;min-width:220px;padding:14px 16px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit}
+    .pq-link{color:var(--muted);font-size:.9rem;word-break:break-all;margin:6px 0 22px;font-family:var(--font-mono)}
+    .pq-grid{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+    .pq-card{width:100%;max-width:540px;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+    .pq-side{display:grid;gap:10px;min-width:220px}
+    .pq-side p{color:var(--muted);font-size:.92rem;margin:0}
+    #qrtmp{position:absolute;left:-9999px}
+    @media (max-width:760px){.pq-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="spotlight" aria-hidden="true"></div>
+  <main>
+    <div class="wrap pq">
+      <h1>Cartão de parceiro</h1>
+      <p class="lead">Digite o nome do motorista. O cartão sai com um QR Code exclusivo que leva ao diagnóstico, e a mensagem que chega no seu WhatsApp vem com a origem dele.</p>
+
+      <div class="pq-form">
+        <input id="nome" maxlength="30" placeholder="Nome do parceiro (ex.: João Silva)" autocomplete="off">
+        <button class="btn primary" id="gerar" type="button">Gerar cartão</button>
+      </div>
+      <div class="pq-link" id="link"></div>
+
+      <div class="pq-grid">
+        <canvas id="cartao" class="pq-card" width="1080" height="1350" aria-label="Prévia do cartão"></canvas>
+        <div class="pq-side">
+          <button class="btn primary" id="baixar" type="button" disabled>Baixar imagem (PNG)</button>
+          <button class="btn" id="copiar" type="button" disabled>Copiar link do parceiro</button>
+          <p>Mande a imagem para o motorista. Ele pode mostrar no celular ou imprimir e deixar no balcão do comércio.</p>
+          <p>Código do parceiro: <b id="codigo">—</b>. Anote na sua planilha de comissões.</p>
+        </div>
+      </div>
+      <div id="qrtmp"></div>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    var BASE = "https://lucskrr.github.io/diagnostico.html";
+    var cv = document.getElementById("cartao"), ctx = cv.getContext("2d");
+    var nomeEl = document.getElementById("nome"), linkEl = document.getElementById("link"), codEl = document.getElementById("codigo");
+    var baixar = document.getElementById("baixar"), copiar = document.getElementById("copiar");
+    var urlAtual = "", codAtual = "";
+
+    function slug(s) {
+      return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30);
+    }
+
+    function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+    function textoCentro(t, y, font, cor) { ctx.font = font; ctx.fillStyle = cor; ctx.textAlign = "center"; ctx.fillText(t, 540, y); }
+
+    function desenhar(qrImg) {
+      var W = 1080, H = 1350;
+      // fundo
+      var g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, "#0f1217"); g.addColorStop(1, "#171b22");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      var glow = ctx.createRadialGradient(W, 0, 50, W, 0, 700);
+      glow.addColorStop(0, "rgba(255,143,90,.28)"); glow.addColorStop(1, "rgba(255,143,90,0)");
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+      var glow2 = ctx.createRadialGradient(0, H, 50, 0, H, 700);
+      glow2.addColorStop(0, "rgba(79,209,197,.18)"); glow2.addColorStop(1, "rgba(79,209,197,0)");
+      ctx.fillStyle = glow2; ctx.fillRect(0, 0, W, H);
+
+      // selo
+      ctx.font = "600 34px Inter, sans-serif";
+      var selo = "🔎  TESTE GRÁTIS · 2 MINUTOS", sw = ctx.measureText(selo).width + 60;
+      rr(540 - sw / 2, 90, sw, 66, 33); ctx.fillStyle = "rgba(255,143,90,.15)"; ctx.fill();
+      textoCentro(selo, 136, "600 34px Inter, sans-serif", "#ff8f5a");
+
+      // título
+      textoCentro("Seu comércio aparece", 260, "700 76px 'Space Grotesk', sans-serif", "#e8eaee");
+      textoCentro("no Google?", 350, "700 76px 'Space Grotesk', sans-serif", "#e8eaee");
+      textoCentro("Aponte a câmera do celular e descubra a nota", 430, "400 38px Inter, sans-serif", "#9aa3b2");
+      textoCentro("do seu negócio, de 0 a 100.", 482, "400 38px Inter, sans-serif", "#9aa3b2");
+
+      // QR com moldura
+      var q = 520, qx = (W - q) / 2, qy = 540;
+      rr(qx - 34, qy - 34, q + 68, q + 68, 36);
+      var bord = ctx.createLinearGradient(qx, qy, qx + q, qy + q);
+      bord.addColorStop(0, "#ff8f5a"); bord.addColorStop(1, "#4fd1c5");
+      ctx.fillStyle = bord; ctx.fill();
+      rr(qx - 24, qy - 24, q + 48, q + 48, 28); ctx.fillStyle = "#ffffff"; ctx.fill();
+      if (qrImg) ctx.drawImage(qrImg, qx, qy, q, q);
+
+      // rodapé
+      textoCentro("Sem cadastro · Resultado na hora", 1172, "600 36px Inter, sans-serif", "#4fd1c5");
+      textoCentro("lucskrr.github.io/diagnostico", 1236, "400 30px Inter, sans-serif", "#9aa3b2");
+      if (codAtual) textoCentro("cód. " + codAtual, 1300, "400 24px ui-monospace, monospace", "#5c6573");
+    }
+
+    function gerar() {
+      var nome = nomeEl.value.trim();
+      codAtual = slug(nome);
+      if (!codAtual) { nomeEl.focus(); return; }
+      urlAtual = BASE + "?utm_source=" + encodeURIComponent("parceiro-" + codAtual);
+      linkEl.textContent = urlAtual;
+      codEl.textContent = "parceiro-" + codAtual;
+      var qr = qrcode(0, "M"); qr.addData(urlAtual); qr.make();
+      var n = qr.getModuleCount(), cel = Math.floor(520 / (n + 2)), tam = cel * (n + 2);
+      var c = document.createElement("canvas"); c.width = c.height = tam;
+      var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, tam, tam); x.fillStyle = "#0f1217";
+      for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (qr.isDark(r, k)) x.fillRect((k + 1) * cel, (r + 1) * cel, cel, cel);
+      desenhar(c); baixar.disabled = false; copiar.disabled = false;
+    }
+
+    document.getElementById("gerar").onclick = gerar;
+    nomeEl.onkeydown = function (e) { if (e.key === "Enter") gerar(); };
+    baixar.onclick = function () {
+      var a = document.createElement("a");
+      a.download = "cartao-parceiro-" + codAtual + ".png";
+      a.href = cv.toDataURL("image/png"); a.click();
+    };
+    copiar.onclick = function () {
+      try { navigator.clipboard.writeText(urlAtual); copiar.textContent = "Link copiado!"; setTimeout(function () { copiar.textContent = "Copiar link do parceiro"; }, 1800); } catch (e) {}
+    };
+
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { desenhar(null); });
+  })();
+  </script>
+</body>
+</html>
