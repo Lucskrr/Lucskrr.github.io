@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagnóstico grátis de presença no Google · Lucca Rocha</title>
+  <meta name="description" content="Descubra em 2 minutos se o seu negócio está sendo encontrado no Google. Responda 10 perguntas e receba uma nota de 0 a 100 com as melhorias mais importantes.">
+  <meta name="theme-color" content="#0f1217">
+  <link rel="canonical" href="https://lucskrr.github.io/diagnostico.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Seu negócio aparece no Google? Faça o diagnóstico grátis">
+  <meta property="og:description" content="10 perguntas, 2 minutos: nota de 0 a 100 e o que melhorar primeiro.">
+  <meta property="og:url" content="https://lucskrr.github.io/diagnostico.html">
+  <meta property="og:image" content="https://lucskrr.github.io/assets/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1217'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23ff8f5a'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/consent.js"></script>
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <style>
+    .dg-wrap{max-width:760px}
+    .dg-progress{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin:24px 0 8px}
+    .dg-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .35s ease}
+    .dg-count{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+    .dg-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
+    .dg-card h2{font-family:var(--font-title);font-size:clamp(1.3rem,3vw,1.7rem);margin:0 0 8px}
+    .dg-card p.dg-help{color:var(--muted);margin:0 0 22px}
+    .dg-opts{display:grid;gap:10px}
+    .dg-opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;cursor:pointer;transition:border-color .2s,transform .1s}
+    .dg-opt:hover,.dg-opt:focus-visible{border-color:var(--accent);outline:none}
+    .dg-opt:active{transform:scale(.99)}
+    .dg-opt b{font-family:var(--font-title)}
+    .dg-nav{display:flex;justify-content:space-between;margin-top:18px}
+    .dg-link{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:6px 0}
+    .dg-link:hover{color:var(--text)}
+    .dg-input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;margin-bottom:14px}
+    .dg-result{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+    .dg-gauge{width:170px;height:170px;position:relative}
+    .dg-gauge svg{transform:rotate(-90deg)}
+    .dg-gauge .dg-num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+    .dg-gauge .dg-num b{font-family:var(--font-title);font-size:3rem;line-height:1}
+    .dg-gauge .dg-num small{color:var(--muted);display:block}
+    .dg-level{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:600;font-size:.9rem;margin-bottom:10px}
+    .dg-tips{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+    .dg-tips li{background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px}
+    .dg-tips li b{display:block;font-family:var(--font-title);margin-bottom:4px}
+    .dg-tips li span{color:var(--muted)}
+    .dg-tips li.ok{border-left-color:var(--accent-2)}
+    .dg-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    @media (max-width:600px){.dg-result{grid-template-columns:1fr;justify-items:center;text-align:center}.dg-card{padding:20px}}
+  </style>
+</head>
+<body>
+  <div class="spotlight" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="sites.html">lucca<span>.</span>dev</a>
+      <button class="theme-btn" id="tema" type="button" aria-label="Alternar tema claro e escuro">Tema</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap dg-wrap">
+      <span class="eyebrow"><span class="dot"></span> Diagnóstico gratuito</span>
+      <h1 style="font-size:clamp(2rem,5vw,3.2rem)">Seu negócio é encontrado no Google?</h1>
+      <p class="lead">Responda 10 perguntas rápidas e receba uma nota de 0 a 100, com as melhorias que mais trazem clientes. Leva 2 minutos e não pede cadastro.</p>
+
+      <div class="dg-progress" aria-hidden="true"><span id="barra"></span></div>
+      <div class="dg-count" id="contador" aria-live="polite"></div>
+
+      <section class="dg-card" id="palco" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <footer><div class="wrap">© 2026 Lucca Rocha · <a href="privacidade.html">Política de privacidade</a> · <button type="button" class="link-cookies" data-cookies hidden>Preferências de cookies</button></div></footer>
+
+  <script>
+  (function () {
+    // Cada pergunta vale "peso" pontos. Sim = peso total, Em parte = metade, Não = zero.
+    var perguntas = [
+      { id: "perfil", peso: 16, t: "Seu negócio tem um Perfil da Empresa no Google (aparece no Maps)?", h: "É o cartão com nome, mapa, horário e avaliações que aparece quando alguém pesquisa você.",
+        dica: ["Crie e verifique seu Perfil da Empresa no Google", "É gratuito e é o que faz você aparecer no Maps e nas buscas \"perto de mim\". Sem ele, o cliente encontra o concorrente."] },
+      { id: "dados", peso: 10, t: "Endereço, telefone e horário no Google estão corretos e atualizados?", h: "Inclusive horário de feriado e o WhatsApp certo.",
+        dica: ["Atualize telefone, endereço e horário", "Informação errada faz o cliente desistir ou ir até a porta fechada. Revise sempre que algo mudar."] },
+      { id: "fotos", peso: 8, t: "Seu perfil tem fotos reais e recentes (fachada, ambiente, produtos)?", h: "Pelo menos umas 10 fotos boas.",
+        dica: ["Publique fotos reais do negócio", "Perfis com fotos recebem muito mais cliques e pedidos de rota. Fachada, equipe e produtos já fazem diferença."] },
+      { id: "avaliacoes", peso: 12, t: "Você tem mais de 20 avaliações no Google?", h: "Em parte = entre 5 e 20 avaliações.",
+        dica: ["Peça avaliações aos clientes satisfeitos", "Mande o link de avaliação pelo WhatsApp logo depois do atendimento. Avaliação é prova social e ajuda no ranking."] },
+      { id: "nota", peso: 8, t: "A sua nota média é 4,5 estrelas ou mais?", h: "Em parte = entre 4,0 e 4,4.",
+        dica: ["Trabalhe a nota média", "Resolva as reclamações mais comuns e peça avaliação a quem saiu satisfeito. A nota pesa na escolha do cliente."] },
+      { id: "respostas", peso: 8, t: "Você responde as avaliações, inclusive as negativas?", h: "Uma resposta educada vale muito.",
+        dica: ["Responda todas as avaliações", "Quem lê vê que existe alguém cuidando. Responder também ajuda o Google a mostrar seu perfil."] },
+      { id: "site", peso: 14, t: "Seu negócio tem um site próprio (não só Instagram)?", h: "Em parte = só link de Linktree ou página feita às pressas.",
+        dica: ["Tenha um site próprio", "Um site rápido, com serviços, preços ou orçamento e botão de WhatsApp passa confiança e aparece no Google para buscas que o Instagram não alcança."] },
+      { id: "mobile", peso: 10, t: "O site abre rápido e fica bom no celular?", h: "Se não tiver site, responda Não.",
+        dica: ["Deixe o site rápido e adaptado ao celular", "A maioria das buscas locais vem do celular. Site lento ou desconfigurado faz o cliente voltar e clicar no próximo."] },
+      { id: "whats", peso: 8, t: "O cliente consegue falar com você em 1 clique (botão de WhatsApp)?", h: "No site, no Google e no Instagram.",
+        dica: ["Coloque o WhatsApp a 1 clique", "Quanto menos passos, mais contatos. Botão de WhatsApp no site e no perfil do Google aumenta os pedidos."] },
+      { id: "posts", peso: 6, t: "Você publica novidades ou ofertas no perfil do Google ou no Instagram pelo menos 1 vez por mês?", h: "Mostra que o negócio está ativo.",
+        dica: ["Publique com frequência", "Uma oferta ou novidade por mês já mostra que o negócio está ativo e dá motivo para o cliente voltar."] }
+    ];
+    var opcoes = [["Sim", 1], ["Em parte", 0.5], ["Não", 0]];
+    var resp = {}, i = -1, nomeNegocio = "";
+    var palco = document.getElementById("palco"), barra = document.getElementById("barra"), contador = document.getElementById("contador");
+
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+    function inicio() {
+      barra.style.width = "0";
+      contador.textContent = "";
+      palco.innerHTML =
+        '<h2>Qual é o nome do seu negócio?</h2>' +
+        '<p class="dg-help">Opcional. Só serve para personalizar o resultado e não é enviado para lugar nenhum.</p>' +
+        '<input class="dg-input" id="nome" maxlength="60" placeholder="Ex.: Barbearia do Zé" value="' + esc(nomeNegocio) + '">' +
+        '<button class="btn primary" id="comecar" type="button">Começar diagnóstico</button>';
+      var campo = document.getElementById("nome");
+      document.getElementById("comecar").onclick = function () { nomeNegocio = campo.value.trim(); i = 0; pergunta(); };
+      campo.onkeydown = function (e) { if (e.key === "Enter") document.getElementById("comecar").click(); };
+    }
+
+    function pergunta() {
+      var p = perguntas[i];
+      barra.style.width = (i / perguntas.length * 100) + "%";
+      contador.textContent = "Pergunta " + (i + 1) + " de " + perguntas.length;
+      var html = '<h2>' + p.t + '</h2><p class="dg-help">' + p.h + '</p><div class="dg-opts">';
+      opcoes.forEach(function (o, k) {
+        html += '<button class="dg-opt" type="button" data-v="' + o[1] + '"><b>' + o[0] + '</b></button>';
+      });
+      html += '</div><div class="dg-nav"><button class="dg-link" id="voltar" type="button">← Voltar</button><span></span></div>';
+      palco.innerHTML = html;
+      palco.querySelectorAll(".dg-opt").forEach(function (b) {
+        b.onclick = function () {
+          resp[p.id] = parseFloat(b.getAttribute("data-v"));
+          i++;
+          if (i < perguntas.length) pergunta(); else resultado();
+        };
+      });
+      palco.querySelector(".dg-opt").focus({ preventScroll: true });
+      document.getElementById("voltar").onclick = function () { i--; if (i < 0) inicio(); else pergunta(); };
+    }
+
+    function nivel(n) {
+      if (n >= 80) return ["Ótimo", "var(--accent-2)", "Seu negócio está bem posicionado. Agora é manter e lapidar os detalhes."];
+      if (n >= 55) return ["Bom, mas dá para melhorar", "#e8b84a", "Você já tem uma base, mas está deixando clientes escaparem para a concorrência."];
+      if (n >= 30) return ["Precisa de atenção", "var(--accent)", "Muita gente procura o que você oferece e não te encontra. Há ganhos rápidos aqui."];
+      return ["Invisível no Google", "var(--erro)", "Hoje o seu negócio quase não aparece para quem pesquisa. A boa notícia: o começo é simples."];
+    }
+
+    function resultado() {
+      barra.style.width = "100%";
+      contador.textContent = "Diagnóstico concluído";
+      var total = 0, max = 0, faltas = [];
+      perguntas.forEach(function (p) {
+        max += p.peso;
+        total += p.peso * resp[p.id];
+        var perda = p.peso * (1 - resp[p.id]);
+        if (perda > 0) faltas.push({ p: p, perda: perda });
+      });
+      var nota = Math.round(total / max * 100);
+      var nv = nivel(nota);
+      faltas.sort(function (a, b) { return b.perda - a.perda; });
+      var top = faltas.slice(0, 3);
+      var r = 70, circ = 2 * Math.PI * r, cheio = circ * nota / 100;
+      var quem = nomeNegocio ? esc(nomeNegocio) : "seu negócio";
+
+      var html =
+        '<div class="dg-result">' +
+          '<div class="dg-gauge" role="img" aria-label="Nota ' + nota + ' de 100">' +
+            '<svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="' + r + '" fill="none" stroke="var(--surface-2)" stroke-width="14"/>' +
+            '<circle id="arco" cx="85" cy="85" r="' + r + '" fill="none" stroke="' + nv[1] + '" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 ' + circ + '" style="transition:stroke-dasharray 1s ease"/></svg>' +
+            '<div class="dg-num"><div><b id="placar">0</b><small>de 100</small></div></div>' +
+          '</div>' +
+          '<div><span class="dg-level" style="background:color-mix(in srgb,' + nv[1] + ' 18%,transparent);color:' + nv[1] + '">' + nv[0] + '</span>' +
+          '<h2>A presença de ' + quem + ' no Google</h2><p class="dg-help" style="margin:0">' + nv[2] + '</p></div>' +
+        '</div>';
+
+      if (top.length) {
+        html += '<h3 style="margin:28px 0 0;font-family:var(--font-title)">O que fazer primeiro</h3><ul class="dg-tips">';
+        top.forEach(function (f, k) {
+          html += '<li><b>' + (k + 1) + '. ' + f.p.dica[0] + ' <small style="color:var(--muted);font-weight:400">(+' + Math.round(f.perda / max * 100) + ' pontos)</small></b><span>' + f.p.dica[1] + '</span></li>';
+        });
+        html += '</ul>';
+      } else {
+        html += '<ul class="dg-tips"><li class="ok"><b>Parabéns!</b><span>Você marcou tudo. Mantenha o perfil atualizado e continue pedindo avaliações.</span></li></ul>';
+      }
+
+      var msg = "Olá Lucca! Fiz o diagnóstico no seu site" + (nomeNegocio ? " para " + nomeNegocio : "") + " e tirei " + nota + "/100. Quero ajuda para melhorar.";
+      html +=
+        '<div class="diag-card" style="margin-top:28px"><h3>Quer que eu resolva isso para você?</h3>' +
+        '<p>Eu crio o site, configuro o Perfil no Google e deixo tudo pronto para os clientes te encontrarem. Me mande sua nota no WhatsApp que eu respondo com o próximo passo, sem compromisso.</p>' +
+        '<div class="dg-actions"><a class="btn primary" data-wa="' + esc(msg) + '" data-goal="diagnostico-whatsapp" href="https://wa.me/5544999285977?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Mandar minha nota no WhatsApp</a>' +
+        '<button class="btn" id="compartilhar" type="button">Compartilhar o teste</button>' +
+        '<button class="dg-link" id="refazer" type="button">Refazer</button></div></div>';
+
+      palco.innerHTML = html;
+      requestAnimationFrame(function () { document.getElementById("arco").setAttribute("stroke-dasharray", cheio + " " + circ); });
+      var el = document.getElementById("placar"), n = 0, passo = Math.max(1, Math.round(nota / 40));
+      var t = setInterval(function () { n = Math.min(nota, n + passo); el.textContent = n; if (n >= nota) clearInterval(t); }, 25);
+
+      document.getElementById("refazer").onclick = function () { resp = {}; i = -1; inicio(); };
+      document.getElementById("compartilhar").onclick = function () {
+        var url = "https://lucskrr.github.io/diagnostico.html", txt = "Fiz o diagnóstico de presença no Google e tirei " + nota + "/100. Faça o seu:";
+        if (navigator.share) { navigator.share({ title: "Diagnóstico de presença no Google", text: txt, url: url }).catch(function () {}); }
+        else { try { navigator.clipboard.writeText(txt + " " + url); this.textContent = "Link copiado!"; } catch (e) {} }
+      };
+      if (window.goatcounter && window.goatcounter.count) {
+        try { window.goatcounter.count({ path: "diagnostico-concluido", title: "Nota " + nota, event: true }); } catch (e) {}
+      }
+    }
+
+    inicio();
+  })();
+  </script>
+  <script src="assets/script.js"></script>
+  <script data-goatcounter="https://lucskrr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
