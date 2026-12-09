@@ -186,9 +186,10 @@
 
       var msg = "Olá Lucca! Fiz o diagnóstico no seu site" + (nomeNegocio ? " para " + nomeNegocio : "") + " e tirei " + nota + "/100. Quero ajuda para melhorar.";
       html +=
-        '<div class="diag-card" style="margin-top:28px"><h3>Quer que eu resolva isso para você?</h3>' +
-        '<p>Eu crio o site, configuro o Perfil no Google e deixo tudo pronto para os clientes te encontrarem. Me mande sua nota no WhatsApp que eu respondo com o próximo passo, sem compromisso.</p>' +
-        '<div class="dg-actions"><a class="btn primary" data-wa="' + esc(msg) + '" data-goal="diagnostico-whatsapp" href="https://wa.me/5544999285977?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Mandar minha nota no WhatsApp</a>' +
+        '<div class="diag-card" style="margin-top:28px">' + (nota >= 80
+          ? '<h3>Quer ir além?</h3><p>Com a base pronta, dá para crescer com automações, sistema sob medida ou um site que converte ainda mais. Me chame no WhatsApp para conversar, sem compromisso.</p>'
+          : '<h3>Quer que eu resolva isso para você?</h3><p>Eu crio o site, configuro o Perfil no Google e deixo tudo pronto para os clientes te encontrarem. Me mande sua nota no WhatsApp que eu respondo com o próximo passo, sem compromisso.</p>') +
+        '<div class="dg-actions"><a class="btn primary" data-wa="' + esc(msg) + '" data-goal="diagnostico-whatsapp" href="https://wa.me/5544999285977?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">' + (nota >= 80 ? 'Chamar no WhatsApp' : 'Mandar minha nota no WhatsApp') + '</a>' +
         '<button class="btn" id="compartilhar" type="button">Compartilhar o teste</button>' +
         '<button class="dg-link" id="refazer" type="button">Refazer</button></div></div>';
 
