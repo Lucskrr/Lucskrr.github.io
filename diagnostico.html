@@ -64,6 +64,7 @@
       <span class="eyebrow"><span class="dot"></span> Diagnóstico gratuito</span>
       <h1 style="font-size:clamp(2rem,5vw,3.2rem)">Seu negócio é encontrado no Google?</h1>
       <p class="lead">Responda 10 perguntas rápidas e receba uma nota de 0 a 100, com as melhorias que mais trazem clientes. Leva 2 minutos e não pede cadastro.</p>
+      <p style="margin:-6px 0 0;color:var(--muted);font-size:.95rem">Prefere falar direto? <a data-wa="Olá Lucca! Vi o diagnóstico e prefiro conversar direto sobre o meu negócio." data-goal="diagnostico-whatsapp-topo" href="https://wa.me/5544999285977" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">Chamar no WhatsApp →</a></p>
 
       <div class="dg-progress" aria-hidden="true"><span id="barra"></span></div>
       <div class="dg-count" id="contador" aria-live="polite"></div>
@@ -101,6 +102,8 @@
     ];
     var opcoes = [["Sim", 1], ["Em parte", 0.5], ["Não", 0]];
     var resp = {}, i = -1, nomeNegocio = "";
+    var origem = "";
+    try { origem = (new URLSearchParams(location.search).get("utm_source") || "").replace(/[^\w.\-]/g, "").slice(0, 40); } catch (e) {}
     var palco = document.getElementById("palco"), barra = document.getElementById("barra"), contador = document.getElementById("contador");
 
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -184,12 +187,12 @@
         html += '<ul class="dg-tips"><li class="ok"><b>Parabéns!</b><span>Você marcou tudo. Mantenha o perfil atualizado e continue pedindo avaliações.</span></li></ul>';
       }
 
-      var msg = "Olá Lucca! Fiz o diagnóstico no seu site" + (nomeNegocio ? " para " + nomeNegocio : "") + " e tirei " + nota + "/100. Quero ajuda para melhorar.";
+      var msg = "Olá Lucca! Fiz o diagnóstico no seu site" + (nomeNegocio ? " para " + nomeNegocio : "") + " e tirei " + nota + "/100. Quero ajuda para melhorar." + (origem ? " (origem: " + origem + ")" : "");
       html +=
         '<div class="diag-card" style="margin-top:28px">' + (nota >= 80
           ? '<h3>Quer ir além?</h3><p>Com a base pronta, dá para crescer com automações, sistema sob medida ou um site que converte ainda mais. Me chame no WhatsApp para conversar, sem compromisso.</p>'
           : '<h3>Quer que eu resolva isso para você?</h3><p>Eu crio o site, configuro o Perfil no Google e deixo tudo pronto para os clientes te encontrarem. Me mande sua nota no WhatsApp que eu respondo com o próximo passo, sem compromisso.</p>') +
-        '<div class="dg-actions"><a class="btn primary" data-wa="' + esc(msg) + '" data-goal="diagnostico-whatsapp" href="https://wa.me/5544999285977?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">' + (nota >= 80 ? 'Chamar no WhatsApp' : 'Mandar minha nota no WhatsApp') + '</a>' +
+        '<div class="dg-actions"><a class="btn primary" data-goal="diagnostico-whatsapp" href="https://wa.me/5544999285977?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">' + (nota >= 80 ? 'Chamar no WhatsApp' : 'Mandar minha nota no WhatsApp') + '</a>' +
         '<button class="btn" id="compartilhar" type="button">Compartilhar o teste</button>' +
         '<button class="dg-link" id="refazer" type="button">Refazer</button></div></div>';
 
